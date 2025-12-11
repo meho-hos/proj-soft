@@ -8,6 +8,9 @@
     <artifactId>Library-Management-System</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>Library Management System</name>
+    <description>
+        Library Management System: A Java application to manage books, users, loans, and library services.
+    </description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -19,7 +22,7 @@
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>5.10.0</version>
+            <version>${junit.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -48,6 +51,7 @@
                 <version>0.8.11</version>
                 <executions>
                     <execution>
+                        <id>prepare-agent</id>
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
@@ -60,10 +64,10 @@
                         </goals>
                         <configuration>
                             <excludes>
-                                <!-- استثناء ملفات معينة إذا بدك -->
-                                <exclude>com/example/librarymanagementsystem/domain/Book.java</exclude>
-                                <exclude>com/example/librarymanagementsystem/domain/CD.java</exclude>
+                                <!-- استثناء ملفات معينة من الكوفرج إذا بدك -->
+                                <exclude>com/example/librarymanagementsystem/LibraryMenu.java</exclude>
                             </excludes>
+                            <outputDirectory>${project.build.directory}/site/jacoco</outputDirectory>
                         </configuration>
                     </execution>
                 </executions>

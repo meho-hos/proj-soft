@@ -4,7 +4,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="und  !!" />
+    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="und2  !!">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -50,38 +53,46 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.LibraryManagementApplication.executor": "Run",
-    "Application.LibraryMenu.executor": "Run",
-    "Application.Main.executor": "Run",
-    "JUnit.All in Library-Management-System.executor": "Run",
-    "JUnit.LibraryServiceSprint2Test.executor": "Run",
-    "JUnit.LibraryServiceSprint2Test.userCanBorrowAgainAfterPayingFullFine.executor": "Run",
-    "JUnit.LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks.executor": "Run",
-    "JUnit.LibraryServiceSprint4Test.executor": "Run",
-    "JUnit.LibraryServiceSprint5Test.borrowCDShouldThrowIfCDNotFound.executor": "Run",
-    "JUnit.LibraryServiceSprint5Test.borrowCDShouldThrowIfUserHasUnpaidFine.executor": "Run",
-    "JUnit.LibraryServiceSprint5Test.executor": "Run",
-    "JUnit.LibraryServiceSprint5Test.reminderEmailShouldListAllOverdueItems.executor": "Run",
-    "JUnit.java in Library-Management-System.executor": "Run",
-    "Maven.Library-Management-System [clean].executor": "Run",
-    "Maven.Library-Management-System [org.jacoco:jacoco-maven-plugin:0.8.11:report].executor": "Run",
-    "Maven.Library-Management-System [site].executor": "Run",
-    "Maven.Library-Management-System [test].executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/acer/proj-soft",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.LibraryManagementApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Application.LibraryMenu.executor&quot;: &quot;Run&quot;,
+    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.All in Library-Management-System.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint2Test.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint2Test.userCanBorrowAgainAfterPayingFullFine.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint4Test.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint5Test.borrowCDShouldThrowIfCDNotFound.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint5Test.borrowCDShouldThrowIfUserHasUnpaidFine.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint5Test.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.LibraryServiceSprint5Test.reminderEmailShouldListAllOverdueItems.executor&quot;: &quot;Run&quot;,
+    &quot;JUnit.java in Library-Management-System.executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Library-Management-System [clean].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Library-Management-System [org.jacoco:jacoco-maven-plugin:0.8.11:report].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Library-Management-System [site].executor&quot;: &quot;Run&quot;,
+    &quot;Maven.Library-Management-System [test].executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/acer/proj-soft&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="JUnit.java in Library-Management-System">
+    <configuration name="All in Library-Management-System" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Library-Management-System" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
     <configuration name="LibraryServiceSprint2Test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Library-Management-System" />
       <extension name="coverage">
@@ -128,22 +139,6 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
-      <module name="Library-Management-System" />
-      <extension name="coverage">
-        <pattern>
-          <option name="PATTERN" value="com.example.librarymanagementsystem.service.*" />
-          <option name="ENABLED" value="true" />
-        </pattern>
-      </extension>
-      <option name="PACKAGE_NAME" value="com.example.librarymanagementsystem.service" />
-      <option name="MAIN_CLASS_NAME" value="com.example.librarymanagementsystem.service.LibraryServiceSprint4Test" />
-      <option name="METHOD_NAME" value="canBorrowAfterPayingAllFinesAndReturningOverdueBooks" />
-      <option name="TEST_OBJECT" value="method" />
-      <method v="2">
-        <option name="Make" enabled="true" />
-      </method>
-    </configuration>
     <configuration name="java in Library-Management-System" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Library-Management-System" />
       <option name="TEST_OBJECT" value="directory" />
@@ -155,10 +150,10 @@
     <recent_temporary>
       <list>
         <item itemvalue="JUnit.java in Library-Management-System" />
+        <item itemvalue="JUnit.All in Library-Management-System" />
         <item itemvalue="JUnit.LibraryServiceSprint2Test" />
         <item itemvalue="JUnit.LibraryServiceSprint2Test.userCanBorrowAgainAfterPayingFullFine" />
         <item itemvalue="JUnit.LibraryServiceSprint4Test" />
-        <item itemvalue="JUnit.LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks" />
       </list>
     </recent_temporary>
   </component>
@@ -186,7 +181,7 @@
       <workItem from="1765392558193" duration="9061000" />
       <workItem from="1765453703634" duration="6729000" />
       <workItem from="1765462378986" duration="6422000" />
-      <workItem from="1765470332781" duration="2282000" />
+      <workItem from="1765470332781" duration="2973000" />
     </task>
     <task id="LOCAL-00001" summary="sprint4 donee!!!!!!!">
       <option name="closed" value="true" />
@@ -324,7 +319,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765472479014</updated>
     </task>
-    <option name="localTasksCounter" value="18" />
+    <task id="LOCAL-00018" summary="und2  !!">
+      <option name="closed" value="true" />
+      <created>1765472650233</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1765472650233</updated>
+    </task>
+    <option name="localTasksCounter" value="19" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -346,7 +349,8 @@
     <MESSAGE value="hhihi comm !!" />
     <MESSAGE value="hello 2 comm !!" />
     <MESSAGE value="und  !!" />
-    <option name="LAST_COMMIT_MESSAGE" value="und  !!" />
+    <MESSAGE value="und2  !!" />
+    <option name="LAST_COMMIT_MESSAGE" value="und2  !!" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/proj_soft$java_in_Library_Management_System.ic" NAME="java in Library-Management-System Coverage Results" MODIFIED="1765396255902" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
