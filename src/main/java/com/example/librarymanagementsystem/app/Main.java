@@ -8,7 +8,50 @@ import jakarta.mail.MessagingException;
 
 import java.time.LocalDate;
 
+/**
+ * Main application entry point for testing library operations.
+ * 
+ * <p>This class demonstrates the library management system functionality
+ * by creating sample data and performing various operations such as:
+ * <ul>
+ *   <li>Adding books and CDs</li>
+ *   <li>Borrowing items</li>
+ *   <li>Calculating fines</li>
+ *   <li>Sending overdue reminders</li>
+ * </ul>
+ * 
+ * <p><strong>Note:</strong> This is a demonstration/test class.
+ * For the interactive menu system, use {@link com.example.librarymanagementsystem.LibraryMenu}.
+ * 
+ * <p><strong>Email Configuration:</strong> This class requires email credentials
+ * to be set via environment variables:
+ * <ul>
+ *   <li>LIBRARY_EMAIL - the email address to send from</li>
+ *   <li>LIBRARY_EMAIL_PASSWORD - the app password for authentication</li>
+ * </ul>
+ * 
+ * @author Library Management System
+ * @version 1.0
+ * @see com.example.librarymanagementsystem.LibraryMenu
+ */
 public class Main {
+    /**
+     * Main method that demonstrates library system operations.
+     * 
+     * <p>This method:
+     * <ol>
+     *   <li>Reads email credentials from environment variables</li>
+     *   <li>Creates the library service with email functionality</li>
+     *   <li>Logs in as administrator</li>
+     *   <li>Adds sample books and CDs</li>
+     *   <li>Creates a test user</li>
+     *   <li>Borrows items (with past dates to create overdue scenarios)</li>
+     *   <li>Updates fines</li>
+     *   <li>Sends overdue reminders</li>
+     * </ol>
+     * 
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         // Read credentials from environment variables for security
         String fromEmail = System.getenv("LIBRARY_EMAIL");

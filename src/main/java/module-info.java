@@ -6,4 +6,7 @@ module com.example.librarymanagementsystem {
 
     opens com.example.librarymanagementsystem to javafx.fxml;
     exports com.example.librarymanagementsystem;
+    exports com.example.librarymanagementsystem.service;
+    exports com.example.librarymanagementsystem.domain;
+    exports com.example.librarymanagementsystem.app;
 }

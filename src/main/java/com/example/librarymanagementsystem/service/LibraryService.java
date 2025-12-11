@@ -8,21 +8,54 @@ import java.util.*;
 import java.util.stream.Collectors;
 
 /**
- * Main application service for library operations
- * (Sprint 1 + Sprint 2 + Sprint 3 + Sprint 4 + Sprint 5).
+ * Main application service for library operations.
+ * 
+ * <p>This service provides comprehensive functionality for managing a library system,
+ * including:
+ * <ul>
+ *   <li>Administrator authentication</li>
+ *   <li>Book and CD management</li>
+ *   <li>Borrowing and returning items</li>
+ *   <li>Loan tracking and overdue management</li>
+ *   <li>Fine calculation and payment</li>
+ *   <li>Email notifications (loan confirmations and overdue reminders)</li>
+ *   <li>User management</li>
+ * </ul>
+ * 
+ * <p>This class implements functionality from multiple sprints:
+ * <ul>
+ *   <li>Sprint 1: Admin login, book management, search</li>
+ *   <li>Sprint 2: Borrowing, returning, overdue detection, fines</li>
+ *   <li>Sprint 3: Email notifications and reminders</li>
+ *   <li>Sprint 4: Advanced borrowing rules, user unregistration</li>
+ *   <li>Sprint 5: CD management</li>
+ * </ul>
+ * 
+ * @author Library Management System
+ * @version 1.0
  */
 public class LibraryService {
 
+    /** List of administrators who can manage the library. */
     private final List<Admin> admins = new ArrayList<>();
+    
+    /** List of all books in the library. */
     private final List<Book> books = new ArrayList<>();
+    
+    /** List of all CDs in the library. */
     private final List<CD> cds = new ArrayList<>();
 
+    /** List of all loans (active and returned). */
     // Sprint 2 data
     private final List<Loan> loans = new ArrayList<>();
+    
+    /** Map of all registered users, keyed by username. */
     private static final Map<String, LibraryUser> users = new HashMap<>();
 
+    /** The currently logged-in administrator, or null if no admin is logged in. */
     private Admin loggedInAdmin; // null = no admin logged in
 
+    /** Email service for sending notifications and reminders. */
     // Sprint 3: email notifications
     private final EmailService emailService;
 
@@ -30,6 +63,18 @@ public class LibraryService {
     // Constructors
     // ---------------------------------------------------------------------
 
+    /**
+     * Constructs a new LibraryService with the specified email service.
+     * 
+     * <p>A default administrator account is automatically created:
+     * <ul>
+     *   <li>Username: "hods"</li>
+     *   <li>Password: "123"</li>
+     * </ul>
+     * 
+     * @param emailService the email service to use for notifications, must not be null
+     * @throws NullPointerException if emailService is null
+     */
     public LibraryService(EmailService emailService) {
         this.emailService = Objects.requireNonNull(emailService, "emailService must not be null");
         admins.add(new Admin("hods", "123")); // default admin
@@ -39,6 +84,13 @@ public class LibraryService {
     // Admin login/logout (Sprint 1)
     // ---------------------------------------------------------------------
 
+    /**
+     * Attempts to log in an administrator with the specified credentials.
+     * 
+     * @param username the administrator's username
+     * @param password the administrator's password
+     * @return true if login is successful, false otherwise
+     */
     public boolean login(String username, String password) {
         for (Admin admin : admins) {
             if (admin.getUsername().equals(username) && admin.checkPassword(password)) {
@@ -49,14 +101,29 @@ public class LibraryService {
         return false;
     }
 
+    /**
+     * Logs out the currently logged-in administrator.
+     * 
+     * <p>If no administrator is logged in, this method does nothing.
+     */
     public void logout() {
         loggedInAdmin = null;
     }
 
+    /**
+     * Checks if an administrator is currently logged in.
+     * 
+     * @return true if an administrator is logged in, false otherwise
+     */
     public boolean isAdminLoggedIn() {
         return loggedInAdmin != null;
     }
 
+    /**
+     * Verifies that an administrator is logged in.
+     * 
+     * @throws IllegalStateException if no administrator is logged in
+     */
     private void requireAdminLoggedIn() {
         if (loggedInAdmin == null) {
             throw new IllegalStateException("Admin must be logged in to perform this action.");
@@ -67,6 +134,17 @@ public class LibraryService {
     // Book management (Sprint 1)
     // ---------------------------------------------------------------------
 
+    /**
+     * Adds a new book to the library.
+     * 
+     * <p>Requires an administrator to be logged in.
+     * 
+     * @param title the title of the book, must not be null
+     * @param author the author of the book, must not be null
+     * @param isbn the ISBN of the book, must not be null
+     * @throws IllegalStateException if no administrator is logged in
+     * @throws NullPointerException if any parameter is null
+     */
     public void addBook(String title, String author, String isbn) {
         requireAdminLoggedIn();
         Objects.requireNonNull(title);
@@ -75,22 +153,56 @@ public class LibraryService {
         books.add(new Book(title, author, isbn));
     }
 
+    /**
+     * Returns an unmodifiable list of all books in the library.
+     * 
+     * @return an unmodifiable list of all books
+     */
     public List<Book> getAllBooks() {
         return Collections.unmodifiableList(books);
     }
 
+    /**
+     * Searches for books by title (case-insensitive, partial match).
+     * 
+     * <p>The search is case-insensitive and matches any book whose title
+     * contains the search term.
+     * 
+     * @param titlePart the search term to match against book titles, must not be null
+     * @return a list of books matching the search term
+     * @throws NullPointerException if titlePart is null
+     */
     public List<Book> searchByTitle(String titlePart) {
         String t = Objects.requireNonNull(titlePart).trim().toLowerCase();
         return books.stream().filter(b -> b.getTitle().toLowerCase().contains(t))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Searches for books by author (case-insensitive, partial match).
+     * 
+     * <p>The search is case-insensitive and matches any book whose author
+     * contains the search term.
+     * 
+     * @param authorPart the search term to match against book authors, must not be null
+     * @return a list of books matching the search term
+     * @throws NullPointerException if authorPart is null
+     */
     public List<Book> searchByAuthor(String authorPart) {
         String a = Objects.requireNonNull(authorPart).trim().toLowerCase();
         return books.stream().filter(b -> b.getAuthor().toLowerCase().contains(a))
                 .collect(Collectors.toList());
     }
 
+    /**
+     * Searches for books by ISBN (case-insensitive, exact match).
+     * 
+     * <p>The search is case-insensitive and matches books with the exact ISBN.
+     * 
+     * @param isbn the ISBN to search for, must not be null
+     * @return a list of books with the matching ISBN
+     * @throws NullPointerException if isbn is null
+     */
     public List<Book> searchByIsbn(String isbn) {
         String i = Objects.requireNonNull(isbn);
         return books.stream().filter(b -> b.getIsbn().equalsIgnoreCase(i))
@@ -101,6 +213,17 @@ public class LibraryService {
     // CD management (Sprint 5)
     // ---------------------------------------------------------------------
 
+    /**
+     * Adds a new CD to the library.
+     * 
+     * <p>Requires an administrator to be logged in.
+     * 
+     * @param id the unique identifier of the CD, must not be null
+     * @param title the title of the CD, must not be null
+     * @param artist the artist of the CD, must not be null
+     * @throws IllegalStateException if no administrator is logged in
+     * @throws NullPointerException if any parameter is null
+     */
     public void addCD(String id, String title, String artist) {
         requireAdminLoggedIn();
         Objects.requireNonNull(id);
@@ -109,10 +232,38 @@ public class LibraryService {
         cds.add(new CD(id, title, artist));
     }
 
+    /**
+     * Returns an unmodifiable list of all CDs in the library.
+     * 
+     * @return an unmodifiable list of all CDs
+     */
     public List<CD> getAllCDs() {
         return Collections.unmodifiableList(cds);
     }
 
+    /**
+     * Borrows a CD for a user.
+     * 
+     * <p>This method:
+     * <ul>
+     *   <li>Requires an administrator to be logged in</li>
+     *   <li>Creates the user if they don't exist</li>
+     *   <li>Updates fines before checking borrowing eligibility</li>
+     *   <li>Checks if the user can borrow (no overdue items, no unpaid fines)</li>
+     *   <li>Verifies the CD exists and is not already borrowed</li>
+     *   <li>Creates a loan with a 7-day borrowing period</li>
+     *   <li>Sends a confirmation email to the user</li>
+     * </ul>
+     * 
+     * @param userName the username of the borrower, must not be null
+     * @param cdId the ID of the CD to borrow, must not be null
+     * @param today the current date (used for calculating due date), must not be null
+     * @return the created Loan object
+     * @throws IllegalStateException if admin is not logged in, user cannot borrow, or CD is already borrowed
+     * @throws NoSuchElementException if the CD with the given ID is not found
+     * @throws MessagingException if email sending fails
+     * @throws NullPointerException if any parameter is null
+     */
     public Loan borrowCD(String userName, String cdId, LocalDate today) throws MessagingException {
         requireAdminLoggedIn();
         Objects.requireNonNull(userName);
@@ -158,10 +309,41 @@ public class LibraryService {
     // Sprint 2: Borrowing & Overdue
     // =====================================================================
 
+    /**
+     * Gets an existing user or creates a new one if it doesn't exist.
+     * 
+     * <p>This is a package-private method used internally by the service.
+     * 
+     * @param userName the username to look up or create
+     * @return the LibraryUser object (existing or newly created)
+     */
     LibraryUser getOrCreateUser(String userName) {
         return users.computeIfAbsent(userName, LibraryUser::new);
     }
 
+    /**
+     * Borrows a book for a user.
+     * 
+     * <p>This method:
+     * <ul>
+     *   <li>Requires an administrator to be logged in</li>
+     *   <li>Creates the user if they don't exist</li>
+     *   <li>Updates fines before checking borrowing eligibility</li>
+     *   <li>Checks if the user can borrow (no overdue items, no unpaid fines)</li>
+     *   <li>Verifies the book exists and is not already borrowed</li>
+     *   <li>Creates a loan with a 28-day borrowing period</li>
+     *   <li>Sends a confirmation email to the user</li>
+     * </ul>
+     * 
+     * @param userName the username of the borrower, must not be null
+     * @param isbn the ISBN of the book to borrow, must not be null
+     * @param today the current date (used for calculating due date), must not be null
+     * @return the created Loan object
+     * @throws IllegalStateException if admin is not logged in, user cannot borrow, or book is already borrowed
+     * @throws NoSuchElementException if the book with the given ISBN is not found
+     * @throws MessagingException if email sending fails
+     * @throws NullPointerException if any parameter is null
+     */
     public Loan borrowBook(String userName, String isbn, LocalDate today) throws MessagingException {
         requireAdminLoggedIn();
         Objects.requireNonNull(userName);
@@ -202,6 +384,18 @@ public class LibraryService {
         return loan;
     }
 
+    /**
+     * Returns a borrowed book.
+     * 
+     * <p>Requires an administrator to be logged in. Marks the loan as returned
+     * on the specified date.
+     * 
+     * @param isbn the ISBN of the book to return, must not be null
+     * @param returnDate the date when the book is returned, must not be null
+     * @throws IllegalStateException if no administrator is logged in
+     * @throws NoSuchElementException if no active loan is found for the given ISBN
+     * @throws NullPointerException if any parameter is null
+     */
     public void returnBook(String isbn, LocalDate returnDate) {
         requireAdminLoggedIn();
         Objects.requireNonNull(isbn);
@@ -215,17 +409,50 @@ public class LibraryService {
         activeLoan.markReturned(returnDate);
     }
 
+    /**
+     * Returns a list of all active (unreturned) loans.
+     * 
+     * @return an unmodifiable list of active loans
+     */
     public List<Loan> getActiveLoans() {
         return loans.stream().filter(loan -> !loan.isReturned())
                 .collect(Collectors.toUnmodifiableList());
     }
 
+    /**
+     * Returns a list of all overdue loans on the specified date.
+     * 
+     * @param today the date to check for overdue loans, must not be null
+     * @return an unmodifiable list of overdue loans
+     * @throws NullPointerException if today is null
+     */
     public List<Loan> getOverdueLoans(LocalDate today) {
         Objects.requireNonNull(today);
         return loans.stream().filter(loan -> loan.isOverdue(today))
                 .collect(Collectors.toUnmodifiableList());
     }
 
+    /**
+     * Updates fines for all users based on overdue loans.
+     * 
+     * <p>This method:
+     * <ul>
+     *   <li>Resets all user fine balances to zero</li>
+     *   <li>Calculates fines for all overdue loans using appropriate strategies</li>
+     *   <li>Aggregates fines by user</li>
+     *   <li>Updates each user's fine balance</li>
+     * </ul>
+     * 
+     * <p>Different fine strategies are used for different item types:
+     * <ul>
+     *   <li>Books: 10.0 NIS per day</li>
+     *   <li>CDs: 20.0 NIS per day</li>
+     * </ul>
+     * 
+     * @param today the current date for calculating overdue days, must not be null
+     * @throws IllegalStateException if an unknown item type is encountered
+     * @throws NullPointerException if today is null
+     */
     public void updateFines(LocalDate today) {
         Objects.requireNonNull(today);
         users.values().forEach(user -> user.setFineBalance(0.0));
@@ -251,12 +478,30 @@ public class LibraryService {
         fineByUser.forEach(LibraryUser::setFineBalance);
     }
 
+    /**
+     * Processes a fine payment for a user.
+     * 
+     * <p>The payment amount is deducted from the user's fine balance.
+     * The balance cannot go below zero.
+     * 
+     * @param userName the username of the user paying the fine, must not be null
+     * @param amount the payment amount, must be positive
+     * @throws IllegalArgumentException if amount is zero or negative
+     * @throws NullPointerException if userName is null
+     */
     public void payFine(String userName, double amount) {
         Objects.requireNonNull(userName);
         LibraryUser user = getOrCreateUser(userName);
         user.payFine(amount);
     }
 
+    /**
+     * Returns the current fine balance for a user.
+     * 
+     * @param userName the username of the user, must not be null
+     * @return the user's fine balance (always non-negative)
+     * @throws NullPointerException if userName is null
+     */
     public double getFineBalance(String userName) {
         Objects.requireNonNull(userName);
         LibraryUser user = getOrCreateUser(userName);
@@ -267,6 +512,28 @@ public class LibraryService {
     // Sprint 3: Reminders
     // =====================================================================
 
+    /**
+     * Sends overdue reminder emails to all users with overdue items.
+     * 
+     * <p>This method:
+     * <ul>
+     *   <li>Finds all overdue loans</li>
+     *   <li>Groups them by borrower</li>
+     *   <li>Sends a reminder email to each user with overdue items</li>
+     *   <li>Includes details about each overdue item (title, days overdue, fine amount)</li>
+     * </ul>
+     * 
+     * <p>Each email contains:
+     * <ul>
+     *   <li>A list of all overdue items</li>
+     *   <li>The number of days each item is overdue</li>
+     *   <li>The fine amount for each item</li>
+     * </ul>
+     * 
+     * @param today the current date for calculating overdue days, must not be null
+     * @throws MessagingException if an error occurs while sending emails
+     * @throws NullPointerException if today is null
+     */
     public void sendOverdueReminders(LocalDate today) throws MessagingException {
         Objects.requireNonNull(today);
 
@@ -306,6 +573,15 @@ public class LibraryService {
             emailService.sendEmail(user.getEmail(), subject, body.toString());
         }
     }
+    
+    /**
+     * Adds a user to the system.
+     * 
+     * <p>This is a static method that allows adding users directly to the system.
+     * If a user with the same name already exists, it will be replaced.
+     * 
+     * @param user the user to add, must not be null
+     */
     public static void addUser(LibraryUser user) {
         users.put(user.getName(), user);
     }
@@ -317,8 +593,18 @@ public class LibraryService {
     // =====================================================================
 
     /**
-     * US4.1: Check if a user can borrow new items
-     * - Cannot borrow if overdue items or unpaid fines
+     * Checks if a user can borrow new items (US4.1).
+     * 
+     * <p>A user cannot borrow if they have:
+     * <ul>
+     *   <li>Overdue items</li>
+     *   <li>Unpaid fines</li>
+     * </ul>
+     * 
+     * @param userName the username to check, must not be null
+     * @param today the current date for checking overdue status, must not be null
+     * @return true if the user can borrow, false otherwise
+     * @throws NullPointerException if any parameter is null
      */
     public boolean canBorrowLibraryUser(String userName, LocalDate today) {
         Objects.requireNonNull(userName);
@@ -329,7 +615,12 @@ public class LibraryService {
     }
 
     /**
-     * US4.2: Check if user has overdue items
+     * Checks if a user has overdue items (US4.2).
+     * 
+     * @param userName the username to check, must not be null
+     * @param today the current date for checking overdue status, must not be null
+     * @return true if the user has overdue items, false otherwise
+     * @throws NullPointerException if any parameter is null
      */
     public boolean userHasOverdueBooks(String userName, LocalDate today) {
         LibraryUser user = getOrCreateUser(userName);
@@ -337,7 +628,11 @@ public class LibraryService {
     }
 
     /**
-     * US4.3: Get user's unpaid fines
+     * Gets a user's unpaid fines (US4.3).
+     * 
+     * @param userName the username to check, must not be null
+     * @return the user's unpaid fine balance (always non-negative)
+     * @throws NullPointerException if userName is null
      */
     public double getUserUnpaidFines(String userName) {
         LibraryUser user = getOrCreateUser(userName);
@@ -345,9 +640,18 @@ public class LibraryService {
     }
 
     /**
-     * US4.4: Unregister a user
-     * - Only admins can unregister.
-     * - Users with active loans or unpaid fines cannot be unregistered.
+     * Unregisters a user from the system (US4.4).
+     * 
+     * <p>Requirements:
+     * <ul>
+     *   <li>An administrator must be logged in</li>
+     *   <li>The user must have no active loans</li>
+     *   <li>The user must have no unpaid fines</li>
+     * </ul>
+     * 
+     * @param username the username of the user to unregister, must not be null
+     * @throws IllegalStateException if admin is not logged in, user has active loans, or user has unpaid fines
+     * @throws NoSuchElementException if the user is not found
      */
     public void unregisterUser(String username) {
         if (loggedInAdmin == null) {
@@ -368,6 +672,13 @@ public class LibraryService {
         users.remove(username);
     }
 
+    /**
+     * Checks if the current user is an administrator.
+     * 
+     * <p>This is a private helper method used internally.
+     * 
+     * @return true if an administrator is logged in, false otherwise
+     */
     private boolean currentUserIsAdmin() {
         return loggedInAdmin != null;
     }

@@ -14,13 +14,65 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Scanner;
 
+/**
+ * Terminal-based menu system for the Library Management System.
+ * 
+ * <p>This class provides an interactive command-line interface for managing
+ * library operations. It offers a menu-driven system that allows administrators
+ * to perform all library management tasks including:
+ * <ul>
+ *   <li>Administrator login/logout</li>
+ *   <li>Book and CD management (add, view, search)</li>
+ *   <li>Borrowing and returning items</li>
+ *   <li>Viewing active and overdue loans</li>
+ *   <li>Sending overdue reminders via email</li>
+ *   <li>Fine management (check, pay, update)</li>
+ *   <li>User management (unregister, check borrow status)</li>
+ * </ul>
+ * 
+ * <p><strong>Email Configuration:</strong> The menu system attempts to use
+ * real email functionality if credentials are provided via environment variables
+ * (LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD). If credentials are not available,
+ * it automatically falls back to MockEmailService for development/testing.
+ * 
+ * <p><strong>Default Admin Credentials:</strong>
+ * <ul>
+ *   <li>Username: hods</li>
+ *   <li>Password: 123</li>
+ * </ul>
+ * 
+ * @author Library Management System
+ * @version 1.0
+ * @see LibraryService
+ */
 public class LibraryMenu {
     
+    /** The library service instance that handles all business logic. */
     private LibraryService libraryService;
+    
+    /** Scanner for reading user input from the console. */
     private Scanner scanner;
+    
+    /** Flag indicating whether the menu system is running. */
     private boolean running;
+    
+    /** Date formatter for displaying dates in yyyy-MM-dd format. */
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
     
+    /**
+     * Constructs a new LibraryMenu and initializes the library service.
+     * 
+     * <p>This constructor:
+     * <ul>
+     *   <li>Reads email credentials from environment variables or system properties</li>
+     *   <li>Creates an appropriate email service (SmtpEmailService or MockEmailService)</li>
+     *   <li>Initializes the LibraryService with the email service</li>
+     *   <li>Sets up the scanner for user input</li>
+     * </ul>
+     * 
+     * <p>If email credentials are not configured, the system will use
+     * MockEmailService and display a warning message.
+     */
     public LibraryMenu() {
         // Initialize email service and library service
         // Read credentials from environment variables for security
@@ -53,9 +105,24 @@ public class LibraryMenu {
         scanner = new Scanner(System.in);
         running = true;
     }
+    /** Line separator used for menu formatting. */
     private static final String LINE_SEPARATOR =
             "═══════════════════════════════════════════════════════════";
 
+    /**
+     * Starts the interactive menu system.
+     * 
+     * <p>This method displays the welcome message and enters the main loop,
+     * which alternates between login and main menu based on authentication status.
+     * The loop continues until the user chooses to exit.
+     * 
+     * <p>The menu system will:
+     * <ul>
+     *   <li>Show login menu when no admin is logged in</li>
+     *   <li>Show main menu when an admin is logged in</li>
+     *   <li>Continue until the user selects exit option</li>
+     * </ul>
+     */
     public void start() {
         System.out.println(LINE_SEPARATOR);
         System.out.println("         Welcome to Library Management System               ");
@@ -74,6 +141,12 @@ public class LibraryMenu {
         System.out.println("\nThank you for using Library Management System!");
     }
     
+    /**
+     * Displays the login menu and handles administrator authentication.
+     * 
+     * <p>Prompts the user for username and password, then attempts to log in.
+     * Displays success or failure messages accordingly.
+     */
     private void showLoginMenu() {
         System.out.println("\n═══════════════════════════════════════════════════════════");
         System.out.println("                        LOGIN MENU");
@@ -91,6 +164,12 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Displays the main menu and handles user selections.
+     * 
+     * <p>Shows all available options and routes to appropriate sub-menus
+     * based on user input. Handles logout and exit options.
+     */
     private void showMainMenu() {
         System.out.println("\n═══════════════════════════════════════════════════════════");
         System.out.println("                        MAIN MENU");
@@ -145,6 +224,16 @@ public class LibraryMenu {
     
     // ==================== Book Management ====================
     
+    /**
+     * Displays the book management sub-menu and handles book-related operations.
+     * 
+     * <p>Options include:
+     * <ul>
+     *   <li>Add new books</li>
+     *   <li>View all books</li>
+     *   <li>Search books by title, author, or ISBN</li>
+     * </ul>
+     */
     private void bookManagementMenu() {
         while (true) {
             System.out.println("\n═══════════════════════════════════════════════════════════");
@@ -176,6 +265,11 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Prompts for book details and adds a new book to the library.
+     * 
+     * <p>Requires administrator to be logged in.
+     */
     private void addBook() {
         System.out.println("\n--- Add New Book ---");
         System.out.print("Title: ");
@@ -192,7 +286,11 @@ public class LibraryMenu {
             System.out.println("\n✗ Error: " + e.getMessage());
         }
     }
+    /** Constant for table header "Title". */
     public static final String TITLE = "Title";
+    /**
+     * Displays all books in the library in a formatted table.
+     */
     private void viewAllBooks() {
         System.out.println("\n--- All Books ---");
         List<Book> books = libraryService.getAllBooks();
@@ -209,6 +307,12 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Searches for books by title, author, or ISBN.
+     * 
+     * <p>Searches are performed in order: title, then author, then ISBN.
+     * Displays results in a formatted table.
+     */
     private void searchBooks() {
         System.out.println("\n--- Search Books ---");
         System.out.print("Enter search term (title, author, or ISBN): ");
@@ -247,6 +351,15 @@ public class LibraryMenu {
     
     // ==================== CD Management ====================
     
+    /**
+     * Displays the CD management sub-menu and handles CD-related operations.
+     * 
+     * <p>Options include:
+     * <ul>
+     *   <li>Add new CDs</li>
+     *   <li>View all CDs</li>
+     * </ul>
+     */
     private void cdManagementMenu() {
         while (true) {
             System.out.println("\n═══════════════════════════════════════════════════════════");
@@ -274,6 +387,11 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Prompts for CD details and adds a new CD to the library.
+     * 
+     * <p>Requires administrator to be logged in.
+     */
     private void addCD() {
         System.out.println("\n--- Add New CD ---");
         System.out.print("CD ID: ");
@@ -291,6 +409,9 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Displays all CDs in the library in a formatted table.
+     */
     private void viewAllCDs() {
         System.out.println("\n--- All CDs ---");
         List<CD> cds = libraryService.getAllCDs();
@@ -309,6 +430,12 @@ public class LibraryMenu {
     
     // ==================== Borrowing ====================
     
+    /**
+     * Displays the borrowing sub-menu for borrowing books and CDs.
+     * 
+     * <p>Allows users to borrow books or CDs. Sends confirmation emails
+     * upon successful borrowing.
+     */
     private void borrowingMenu() {
         while (true) {
             System.out.println("\n═══════════════════════════════════════════════════════════");
@@ -336,6 +463,12 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Handles borrowing a book for a user.
+     * 
+     * <p>Prompts for username and ISBN, then creates a loan with a 28-day period.
+     * Sends a confirmation email to the user.
+     */
     private void borrowBook() {
         System.out.println("\n--- Borrow Book ---");
         System.out.print("User Name: ");
@@ -352,6 +485,12 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Handles borrowing a CD for a user.
+     * 
+     * <p>Prompts for username and CD ID, then creates a loan with a 7-day period.
+     * Sends a confirmation email to the user.
+     */
     private void borrowCD() {
         System.out.println("\n--- Borrow CD ---");
         System.out.print("User Name: ");
@@ -370,6 +509,11 @@ public class LibraryMenu {
     
     // ==================== Returning ====================
     
+    /**
+     * Handles returning a borrowed book.
+     * 
+     * <p>Prompts for ISBN and marks the loan as returned on the current date.
+     */
     private void returningMenu() {
         System.out.println("\n--- Return Book ---");
         System.out.print("ISBN: ");
@@ -385,6 +529,17 @@ public class LibraryMenu {
     
     // ==================== Loans & Overdue ====================
     
+    /**
+     * Displays the loans and overdue management sub-menu.
+     * 
+     * <p>Options include:
+     * <ul>
+     *   <li>View active loans</li>
+     *   <li>View overdue loans</li>
+     *   <li>Send overdue reminder emails</li>
+     *   <li>Update all fines</li>
+     * </ul>
+     */
     private void loansMenu() {
         while (true) {
             System.out.println("\n═══════════════════════════════════════════════════════════");
@@ -420,6 +575,9 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Displays all active (unreturned) loans in a formatted table.
+     */
     private void viewActiveLoans() {
         System.out.println("\n--- Active Loans ---");
         List<Loan> loans = libraryService.getActiveLoans();
@@ -439,6 +597,11 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Displays all overdue loans in a formatted table.
+     * 
+     * <p>Shows item title, borrower name, and number of days overdue.
+     */
     private void viewOverdueLoans() {
         System.out.println("\n--- Overdue Loans ---");
         List<Loan> overdueLoans = libraryService.getOverdueLoans(LocalDate.now());
@@ -458,6 +621,12 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Sends overdue reminder emails to all users with overdue items.
+     * 
+     * <p>Each user receives an email listing all their overdue items,
+     * including days overdue and fine amounts.
+     */
     private void sendOverdueReminders() {
         System.out.println("\n--- Send Overdue Reminders ---");
         try {
@@ -468,6 +637,11 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Updates fines for all users based on current overdue loans.
+     * 
+     * <p>Recalculates fines for all overdue items and updates user balances.
+     */
     private void updateAllFines() {
         System.out.println("\n--- Update All Fines ---");
         try {
@@ -480,6 +654,15 @@ public class LibraryMenu {
     
     // ==================== Fines Management ====================
     
+    /**
+     * Displays the fines management sub-menu.
+     * 
+     * <p>Options include:
+     * <ul>
+     *   <li>Check fine balance for a user</li>
+     *   <li>Process fine payments</li>
+     * </ul>
+     */
     private void finesMenu() {
         while (true) {
             System.out.println("\n═══════════════════════════════════════════════════════════");
@@ -507,6 +690,11 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Checks and displays the fine balance for a user.
+     * 
+     * <p>Updates fines before displaying to ensure current balance.
+     */
     private void checkFine() {
         System.out.println("\n--- Check Fine Balance ---");
         System.out.print("User Name: ");
@@ -521,6 +709,12 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Processes a fine payment for a user.
+     * 
+     * <p>Prompts for username and payment amount, then deducts
+     * the amount from the user's fine balance.
+     */
     private void payFine() {
         System.out.println("\n--- Pay Fine ---");
         System.out.print("User Name: ");
@@ -543,6 +737,15 @@ public class LibraryMenu {
     
     // ==================== User Management ====================
     
+    /**
+     * Displays the user management sub-menu.
+     * 
+     * <p>Options include:
+     * <ul>
+     *   <li>Unregister users</li>
+     *   <li>Check user borrow status</li>
+     * </ul>
+     */
     private void userManagementMenu() {
         while (true) {
             System.out.println("\n═══════════════════════════════════════════════════════════");
@@ -570,6 +773,16 @@ public class LibraryMenu {
         }
     }
     
+    /**
+     * Unregisters a user from the system.
+     * 
+     * <p>Requirements:
+     * <ul>
+     *   <li>Administrator must be logged in</li>
+     *   <li>User must have no active loans</li>
+     *   <li>User must have no unpaid fines</li>
+     * </ul>
+     */
     private void unregisterUser() {
         System.out.println("\n--- Unregister User ---");
         System.out.print("User Name: ");
@@ -583,6 +796,16 @@ public class LibraryMenu {
         } ///
     }
     
+    /**
+     * Checks and displays the borrow status for a user.
+     * 
+     * <p>Shows:
+     * <ul>
+     *   <li>Whether the user can borrow</li>
+     *   <li>Whether the user has overdue items</li>
+     *   <li>The user's unpaid fine balance</li>
+     * </ul>
+     */
     private void checkBorrowStatus() {
         System.out.println("\n--- Check Borrow Status ---");
         System.out.print("User Name: ");
@@ -602,6 +825,13 @@ public class LibraryMenu {
         }
     } //hello 2
     
+    /**
+     * Main entry point for the Library Management System menu application.
+     * 
+     * <p>Creates a new LibraryMenu instance and starts the interactive menu system.
+     * 
+     * @param args command-line arguments (not used)
+     */
     public static void main(String[] args) {
         LibraryMenu menu = new LibraryMenu();
         menu.start();
