@@ -58,13 +58,12 @@
                     </execution>
                     <execution>
                         <id>report</id>
-                        <phase>verify</phase>
+                        <phase>test</phase>
                         <goals>
                             <goal>report</goal>
                         </goals>
                         <configuration>
                             <excludes>
-                                <!-- استثناء ملفات معينة من الكوفرج إذا بدك -->
                                 <exclude>com/example/librarymanagementsystem/LibraryMenu.java</exclude>
                             </excludes>
                             <outputDirectory>${project.build.directory}/site/jacoco</outputDirectory>
