@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="increase2 covvv  !!">
+    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="increase3 covvv  !!">
+      <change afterPath="$PROJECT_DIR$/.idea/uiDesigner.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -72,6 +74,7 @@
     "Maven.Library-Management-System [site].executor": "Run",
     "Maven.Library-Management-System [test].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "last_opened_file_path": "C:/Users/acer/proj-soft",
@@ -83,6 +86,12 @@
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
+  <component name="RecentsManager">
+    <key name="MoveClassesOrPackagesDialog.RECENTS_KEY">
+      <recent name="com.example.librarymanagementsystem.service" />
+      <recent name="com.example.librarymanagementsystem" />
+    </key>
+  </component>
   <component name="RunManager" selected="JUnit.java in Library-Management-System">
     <configuration name="All in Library-Management-System" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
       <module name="Library-Management-System" />
@@ -182,7 +191,7 @@
       <workItem from="1765462378986" duration="6422000" />
       <workItem from="1765470332781" duration="2973000" />
       <workItem from="1765473318200" duration="1686000" />
-      <workItem from="1765475429838" duration="4733000" />
+      <workItem from="1765475429838" duration="6025000" />
     </task>
     <task id="LOCAL-00001" summary="sprint4 donee!!!!!!!">
       <option name="closed" value="true" />
@@ -384,7 +393,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765479796067</updated>
     </task>
-    <option name="localTasksCounter" value="26" />
+    <task id="LOCAL-00026" summary="increase3 covvv  !!">
+      <option name="closed" value="true" />
+      <created>1765480184430</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1765480184430</updated>
+    </task>
+    <option name="localTasksCounter" value="27" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -413,7 +430,8 @@
     <MESSAGE value="block  !!" />
     <MESSAGE value="increase covvv  !!" />
     <MESSAGE value="increase2 covvv  !!" />
-    <option name="LAST_COMMIT_MESSAGE" value="increase2 covvv  !!" />
+    <MESSAGE value="increase3 covvv  !!" />
+    <option name="LAST_COMMIT_MESSAGE" value="increase3 covvv  !!" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/proj_soft$java_in_Library_Management_System.ic" NAME="java in Library-Management-System Coverage Results" MODIFIED="1765473496848" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />

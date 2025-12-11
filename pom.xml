@@ -17,11 +17,12 @@
         <junit.version>5.10.0</junit.version>
         <sonar.organization>meho-hos</sonar.organization>
         <sonar.coverage.exclusions>
-            src/main/java/com/example/librarymanagementsystem/app/Main.java,
-            src/main/java/com/example/librarymanagementsystem/LibraryMenu.java,
-            src/main/java/com/example/librarymanagementsystem/service/SmtpEmail.java,
-            src/main/java/com/example/librarymanagementsystem/service/FakeEmailService.java
+            **/app/Main.java,
+            **/LibraryMenu.java,
+            **/service/SmtpEmailService.java,
+            **/service/FakeEmailService.java
         </sonar.coverage.exclusions>
+
     </properties>
 
     <dependencies>
@@ -29,6 +30,18 @@
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
             <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.10.0</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>5.10.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
