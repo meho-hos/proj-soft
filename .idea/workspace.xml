@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="hhihi comm !!" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;maher-ashour55&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/maher-ashour55/proj-soft.git&quot;,
+    &quot;accountId&quot;: &quot;0621d5e8-e99e-4982-9f53-5ca24eca14d0&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 3
+}</component>
+  <component name="ProjectId" id="369J2vJXT9EU1Wo0a4WrmwhDUQL" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.LibraryManagementApplication.executor": "Run",
+    "Application.LibraryMenu.executor": "Run",
+    "Application.Main.executor": "Run",
+    "JUnit.All in Library-Management-System.executor": "Run",
+    "JUnit.LibraryServiceSprint2Test.executor": "Run",
+    "JUnit.LibraryServiceSprint2Test.userCanBorrowAgainAfterPayingFullFine.executor": "Run",
+    "JUnit.LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks.executor": "Run",
+    "JUnit.LibraryServiceSprint4Test.executor": "Run",
+    "JUnit.LibraryServiceSprint5Test.borrowCDShouldThrowIfCDNotFound.executor": "Run",
+    "JUnit.LibraryServiceSprint5Test.borrowCDShouldThrowIfUserHasUnpaidFine.executor": "Run",
+    "JUnit.LibraryServiceSprint5Test.executor": "Run",
+    "JUnit.LibraryServiceSprint5Test.reminderEmailShouldListAllOverdueItems.executor": "Run",
+    "JUnit.java in Library-Management-System.executor": "Coverage",
+    "Maven.Library-Management-System [clean].executor": "Run",
+    "Maven.Library-Management-System [org.jacoco:jacoco-maven-plugin:0.8.11:report].executor": "Run",
+    "Maven.Library-Management-System [site].executor": "Run",
+    "Maven.Library-Management-System [test].executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "git-widget-placeholder": "p2-sprints",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/acer/proj-soft",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RunManager" selected="JUnit.java in Library-Management-System">
+    <configuration name="LibraryServiceSprint2Test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Library-Management-System" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.librarymanagementsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.example.librarymanagementsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.example.librarymanagementsystem.service.LibraryServiceSprint2Test" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="LibraryServiceSprint2Test.userCanBorrowAgainAfterPayingFullFine" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Library-Management-System" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.librarymanagementsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.example.librarymanagementsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.example.librarymanagementsystem.service.LibraryServiceSprint2Test" />
+      <option name="METHOD_NAME" value="userCanBorrowAgainAfterPayingFullFine" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="LibraryServiceSprint4Test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Library-Management-System" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.librarymanagementsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.example.librarymanagementsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.example.librarymanagementsystem.service.LibraryServiceSprint4Test" />
+      <option name="TEST_OBJECT" value="class" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Library-Management-System" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.example.librarymanagementsystem.service.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <option name="PACKAGE_NAME" value="com.example.librarymanagementsystem.service" />
+      <option name="MAIN_CLASS_NAME" value="com.example.librarymanagementsystem.service.LibraryServiceSprint4Test" />
+      <option name="METHOD_NAME" value="canBorrowAfterPayingAllFinesAndReturningOverdueBooks" />
+      <option name="TEST_OBJECT" value="method" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="java in Library-Management-System" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Library-Management-System" />
+      <option name="TEST_OBJECT" value="directory" />
+      <dir value="$PROJECT_DIR$/src/test/java" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.java in Library-Management-System" />
+        <item itemvalue="JUnit.LibraryServiceSprint2Test" />
+        <item itemvalue="JUnit.LibraryServiceSprint2Test.userCanBorrowAgainAfterPayingFullFine" />
+        <item itemvalue="JUnit.LibraryServiceSprint4Test" />
+        <item itemvalue="JUnit.LibraryServiceSprint4Test.canBorrowAfterPayingAllFinesAndReturningOverdueBooks" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-9823dce3aa75-28b599e66164-intellij.indexing.shared.core-IU-242.23726.103" />
+        <option value="bundled-js-predefined-d6986cc7102b-5c90d61e3bab-JavaScript-IU-242.23726.103" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="" />
+      <created>1764412650354</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1764412650354</updated>
+      <workItem from="1764412651333" duration="3018000" />
+      <workItem from="1764513084716" duration="19678000" />
+      <workItem from="1764580771443" duration="13466000" />
+      <workItem from="1764606943274" duration="447000" />
+      <workItem from="1764840167691" duration="1698000" />
+      <workItem from="1765392558193" duration="9061000" />
+      <workItem from="1765453703634" duration="6729000" />
+      <workItem from="1765462378986" duration="5359000" />
+    </task>
+    <task id="LOCAL-00001" summary="sprint4 donee!!!!!!!">
+      <option name="closed" value="true" />
+      <created>1764542710787</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1764542710787</updated>
+    </task>
+    <task id="LOCAL-00002" summary="sprint5 donee!!!!!!!">
+      <option name="closed" value="true" />
+      <created>1764599468386</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1764599468386</updated>
+    </task>
+    <task id="LOCAL-00003" summary="increase cov !!!!!!!">
+      <option name="closed" value="true" />
+      <created>1765396458037</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1765396458037</updated>
+    </task>
+    <task id="LOCAL-00004" summary="increase cov !!!!!!!">
+      <option name="closed" value="true" />
+      <created>1765402221297</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1765402221297</updated>
+    </task>
+    <task id="LOCAL-00005" summary="increase covvv !!!!!!!">
+      <option name="closed" value="true" />
+      <created>1765459360171</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1765459360171</updated>
+    </task>
+    <task id="LOCAL-00006" summary="no edit !!!!!!!">
+      <option name="closed" value="true" />
+      <created>1765459556212</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1765459556212</updated>
+    </task>
+    <task id="LOCAL-00007" summary="no edit !!!!!!!">
+      <option name="closed" value="true" />
+      <created>1765461390053</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1765461390053</updated>
+    </task>
+    <task id="LOCAL-00008" summary="hello edit to test push !!">
+      <option name="closed" value="true" />
+      <created>1765461770156</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1765461770156</updated>
+    </task>
+    <task id="LOCAL-00009" summary="hi edit to test push !!">
+      <option name="closed" value="true" />
+      <created>1765463670564</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1765463670564</updated>
+    </task>
+    <task id="LOCAL-00010" summary="hello edit to test push !!!!">
+      <option name="closed" value="true" />
+      <created>1765464471303</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1765464471303</updated>
+    </task>
+    <task id="LOCAL-00011" summary="hello edit to test push !!!!">
+      <option name="closed" value="true" />
+      <created>1765464892586</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1765464892586</updated>
+    </task>
+    <task id="LOCAL-00012" summary="hi comm">
+      <option name="closed" value="true" />
+      <created>1765465121534</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1765465121534</updated>
+    </task>
+    <task id="LOCAL-00013" summary="hello comm !">
+      <option name="closed" value="true" />
+      <created>1765465747683</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1765465747683</updated>
+    </task>
+    <task id="LOCAL-00014" summary="hi comm !!">
+      <option name="closed" value="true" />
+      <created>1765466200896</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1765466200896</updated>
+    </task>
+    <task id="LOCAL-00015" summary="hhihi comm !!">
+      <option name="closed" value="true" />
+      <created>1765468853910</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1765468853910</updated>
+    </task>
+    <option name="localTasksCounter" value="16" />
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="sprint4 donee!!!!!!!" />
+    <MESSAGE value="sprint5 donee!!!!!!!" />
+    <MESSAGE value="increase cov !!!!!!!" />
+    <MESSAGE value="increase covvv !!!!!!!" />
+    <MESSAGE value="no edit !!!!!!!" />
+    <MESSAGE value="hello edit to test push !!" />
+    <MESSAGE value="hi edit to test push !!" />
+    <MESSAGE value="hello edit to test push !!!!" />
+    <MESSAGE value="الاسم الجديد للكوميت" />
+    <MESSAGE value="hi comm" />
+    <MESSAGE value="hello comm !" />
+    <MESSAGE value="hi comm !!" />
+    <MESSAGE value="hhihi comm !!" />
+    <option name="LAST_COMMIT_MESSAGE" value="hhihi comm !!" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/proj_soft$java_in_Library_Management_System.ic" NAME="java in Library-Management-System Coverage Results" MODIFIED="1765396255902" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
+  </component>
+</project>
