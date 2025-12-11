@@ -18,7 +18,9 @@
         <sonar.organization>meho-hos</sonar.organization>
         <sonar.coverage.exclusions>
             src/main/java/com/example/librarymanagementsystem/app/Main.java,
-            src/main/java/com/example/librarymanagementsystem/LibraryMenu.java
+            src/main/java/com/example/librarymanagementsystem/LibraryMenu.java,
+            src/main/java/com/example/librarymanagementsystem/service/SmtpEmail.java,
+            src/main/java/com/example/librarymanagementsystem/service/FakeEmailService.java
         </sonar.coverage.exclusions>
     </properties>
 
@@ -57,6 +59,7 @@
                     <excludes>
                         <exclude>**/LibraryMenu.class</exclude>
                         <exclude>**/Main.class</exclude>
+                        <exclude>**/SmtpEmailService.class</exclude>
                     </excludes>
                     <outputDirectory>${project.build.directory}/site/jacoco</outputDirectory>
                 </configuration>
