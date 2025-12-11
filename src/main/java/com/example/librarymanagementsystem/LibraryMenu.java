@@ -53,11 +53,13 @@ public class LibraryMenu {
         scanner = new Scanner(System.in);
         running = true;
     }
-    
+    private static final String LINE_SEPARATOR =
+            "═══════════════════════════════════════════════════════════";
+
     public void start() {
-        System.out.println("╔════════════════════════════════════════════════════════════╗");
-        System.out.println("║         Welcome to Library Management System                ║");
-        System.out.println("╚════════════════════════════════════════════════════════════╝");
+        System.out.println(LINE_SEPARATOR);
+        System.out.println("         Welcome to Library Management System               ");
+        System.out.println(LINE_SEPARATOR);
         System.out.println();
         
         while (running) {
@@ -190,14 +192,14 @@ public class LibraryMenu {
             System.out.println("\n✗ Error: " + e.getMessage());
         }
     }
-    
+    public static final String TITLE = "Title";
     private void viewAllBooks() {
         System.out.println("\n--- All Books ---");
         List<Book> books = libraryService.getAllBooks();
         if (books.isEmpty()) {
             System.out.println("No books in the library.");
         } else {
-            System.out.printf("%-30s %-25s %-20s%n", "Title", "Author", "ISBN");
+            System.out.printf("%-30s %-25s %-20s%n", TITLE, "Author", "ISBN");
             System.out.println("─────────────────────────────────────────────────────────────────────────");
             for (Book book : books) {
                 System.out.printf("%-30s %-25s %-20s%n", 
