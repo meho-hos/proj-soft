@@ -6,6 +6,7 @@ import com.example.librarymanagementsystem.domain.LibraryUser;
 import com.example.librarymanagementsystem.domain.Loan;
 import com.example.librarymanagementsystem.service.EmailService;
 import com.example.librarymanagementsystem.service.LibraryService;
+import com.example.librarymanagementsystem.service.MockEmailService;
 import com.example.librarymanagementsystem.service.SmtpEmailService;
 
 import java.time.LocalDate;
@@ -34,20 +35,20 @@ public class LibraryMenu {
             appPassword = System.getProperty("library.email.password");
         }
         
-        // If still not set, prompt user or use a default (for development only)
+        EmailService emailService;
+        
+        // If credentials are not set, use MockEmailService for development/testing
         if (fromEmail == null || fromEmail.isEmpty() || appPassword == null || appPassword.isEmpty()) {
-            System.err.println("Warning: Email credentials not configured!");
-            System.err.println("Please set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables");
-            System.err.println("Or use -Dlibrary.email and -Dlibrary.email.password system properties");
-            // For development/testing, you can use MockEmailService instead
-            // For now, we'll throw an exception to prevent accidental use
-            throw new IllegalStateException(
-                "Email credentials must be provided via environment variables or system properties. " +
-                "Set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables."
-            );
+            System.out.println("⚠️  Warning: Email credentials not configured!");
+            System.out.println("   Using MockEmailService (emails will not be sent)");
+            System.out.println("   To enable real emails, set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables");
+            System.out.println("   Or use -Dlibrary.email and -Dlibrary.email.password system properties");
+            System.out.println();
+            emailService = new MockEmailService();
+        } else {
+            emailService = new SmtpEmailService(fromEmail, appPassword);
         }
         
-        EmailService emailService = new SmtpEmailService(fromEmail, appPassword);
         libraryService = new LibraryService(emailService);
         scanner = new Scanner(System.in);
         running = true;
