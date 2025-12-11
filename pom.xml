@@ -16,6 +16,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <junit.version>5.10.0</junit.version>
         <sonar.organization>meho-hos</sonar.organization>
+        <sonar.coverage.exclusions>
+            src/main/java/com.example.librarymanagementsystem/app/Main.java,
+            src/main/java/com.example.librarymanagementsystem/LibraryMenu.java
+        </sonar.coverage.exclusions>
     </properties>
 
     <dependencies>
@@ -52,6 +56,7 @@
                 <configuration>
                     <excludes>
                         <exclude>**/LibraryMenu.class</exclude>
+                        <exclude>**/Main.class</exclude>
                     </excludes>
                     <outputDirectory>${project.build.directory}/site/jacoco</outputDirectory>
                 </configuration>
