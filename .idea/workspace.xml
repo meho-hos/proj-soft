@@ -4,13 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="block  !!">
+    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="increase covvv  !!">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/LibraryMenu.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/LibraryMenu.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/app/Main.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/app/Main.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/service/SmtpEmailService$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/service/SmtpEmailService$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/service/SmtpEmailService.class" beforeDir="false" afterPath="$PROJECT_DIR$/target/classes/com/example/librarymanagementsystem/service/SmtpEmailService.class" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -187,7 +182,7 @@
       <workItem from="1765462378986" duration="6422000" />
       <workItem from="1765470332781" duration="2973000" />
       <workItem from="1765473318200" duration="1686000" />
-      <workItem from="1765475429838" duration="3541000" />
+      <workItem from="1765475429838" duration="4270000" />
     </task>
     <task id="LOCAL-00001" summary="sprint4 donee!!!!!!!">
       <option name="closed" value="true" />
@@ -373,7 +368,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765478483476</updated>
     </task>
-    <option name="localTasksCounter" value="24" />
+    <task id="LOCAL-00024" summary="increase covvv  !!">
+      <option name="closed" value="true" />
+      <created>1765479292047</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1765479292047</updated>
+    </task>
+    <option name="localTasksCounter" value="25" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -400,7 +403,8 @@
     <MESSAGE value="jacc done  !!" />
     <MESSAGE value="inc cov jacc done  !!" />
     <MESSAGE value="block  !!" />
-    <option name="LAST_COMMIT_MESSAGE" value="block  !!" />
+    <MESSAGE value="increase covvv  !!" />
+    <option name="LAST_COMMIT_MESSAGE" value="increase covvv  !!" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/proj_soft$java_in_Library_Management_System.ic" NAME="java in Library-Management-System Coverage Results" MODIFIED="1765473496848" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
