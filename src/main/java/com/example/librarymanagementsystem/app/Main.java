@@ -10,9 +10,26 @@ import java.time.LocalDate;
 
 public class Main {
     public static void main(String[] args) {
-        String fromEmail = "h.badran456@gmail.com";
-        String appPassword = "sxsjgyzczhfuauzd";
-
+        // Read credentials from environment variables for security
+        String fromEmail = System.getenv("LIBRARY_EMAIL");
+        String appPassword = System.getenv("LIBRARY_EMAIL_PASSWORD");
+        
+        // Fallback: use system properties if environment variables are not set
+        if (fromEmail == null || fromEmail.isEmpty()) {
+            fromEmail = System.getProperty("library.email");
+        }
+        if (appPassword == null || appPassword.isEmpty()) {
+            appPassword = System.getProperty("library.email.password");
+        }
+        
+        // Validate credentials are provided
+        if (fromEmail == null || fromEmail.isEmpty() || appPassword == null || appPassword.isEmpty()) {
+            System.err.println("Error: Email credentials not configured!");
+            System.err.println("Please set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables");
+            System.err.println("Example: export LIBRARY_EMAIL=your-email@gmail.com");
+            System.err.println("         export LIBRARY_EMAIL_PASSWORD=your-app-password");
+            System.exit(1);
+        }
 
         EmailService emailService = new SmtpEmailService(fromEmail, appPassword);
         LibraryService libraryService = new LibraryService(emailService);

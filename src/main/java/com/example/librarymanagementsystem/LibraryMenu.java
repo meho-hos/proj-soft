@@ -22,8 +22,31 @@ public class LibraryMenu {
     
     public LibraryMenu() {
         // Initialize email service and library service
-        String fromEmail = "h.badran456@gmail.com";
-        String appPassword = "sxsjgyzczhfuauzd";
+        // Read credentials from environment variables for security
+        String fromEmail = System.getenv("LIBRARY_EMAIL");
+        String appPassword = System.getenv("LIBRARY_EMAIL_PASSWORD");
+        
+        // Fallback: use system properties if environment variables are not set
+        if (fromEmail == null || fromEmail.isEmpty()) {
+            fromEmail = System.getProperty("library.email");
+        }
+        if (appPassword == null || appPassword.isEmpty()) {
+            appPassword = System.getProperty("library.email.password");
+        }
+        
+        // If still not set, prompt user or use a default (for development only)
+        if (fromEmail == null || fromEmail.isEmpty() || appPassword == null || appPassword.isEmpty()) {
+            System.err.println("Warning: Email credentials not configured!");
+            System.err.println("Please set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables");
+            System.err.println("Or use -Dlibrary.email and -Dlibrary.email.password system properties");
+            // For development/testing, you can use MockEmailService instead
+            // For now, we'll throw an exception to prevent accidental use
+            throw new IllegalStateException(
+                "Email credentials must be provided via environment variables or system properties. " +
+                "Set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables."
+            );
+        }
+        
         EmailService emailService = new SmtpEmailService(fromEmail, appPassword);
         libraryService = new LibraryService(emailService);
         scanner = new Scanner(System.in);

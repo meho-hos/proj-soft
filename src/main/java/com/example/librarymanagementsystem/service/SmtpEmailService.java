@@ -11,10 +11,6 @@ import jakarta.mail.internet.MimeMessage;
 import java.util.Objects;
 import java.util.Properties;
 
-import jakarta.mail.*;
-import jakarta.mail.internet.*;
-import java.util.Properties;
-
 public class SmtpEmailService implements EmailService {
 
     private final String fromEmail;
@@ -22,21 +18,25 @@ public class SmtpEmailService implements EmailService {
     private final Session session;
 
     public SmtpEmailService(String fromEmail, String password) {
-        this.fromEmail = fromEmail;
-        this.password = password;
+        this.fromEmail = Objects.requireNonNull(fromEmail, "fromEmail must not be null");
+        this.password = Objects.requireNonNull(password, "password must not be null");
+        
         Properties props = new Properties();
         props.put("mail.smtp.auth", "true");
         props.put("mail.smtp.starttls.enable", "true");
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
 
-         session = Session.getInstance(props, new Authenticator() {
+        // Use constructor parameters instead of hardcoded values
+        final String email = this.fromEmail;
+        final String pass = this.password;
+        
+        session = Session.getInstance(props, new Authenticator() {
             @Override
             protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication("h.badran456@gmail.com", "sxsjgyzczhfuauzd");
+                return new PasswordAuthentication(email, pass);
             }
         });
-;
     }
 
     @Override
