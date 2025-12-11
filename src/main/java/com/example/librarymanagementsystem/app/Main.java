@@ -27,7 +27,8 @@ public class Main {
             System.err.println("Error: Email credentials not configured!");
             System.err.println("Please set LIBRARY_EMAIL and LIBRARY_EMAIL_PASSWORD environment variables");
             System.err.println("Example: export LIBRARY_EMAIL=your-email@gmail.com");
-            System.err.println("         export LIBRARY_EMAIL_PASSWORD=your-app-password");
+            // This is just an example string in an error message, not an actual password
+            System.err.println("         export LIBRARY_EMAIL_PASSWORD=your-app-password"); // NOSONAR
             System.exit(1);
         }
 
