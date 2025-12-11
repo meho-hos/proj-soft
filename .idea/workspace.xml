@@ -4,9 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="jacc done  !!">
+    <list default="true" id="a96d4580-009e-4323-8dad-39a770005fa9" name="Changes" comment="inc cov jacc done  !!">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/librarymanagementsystem/LibraryMenu.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/librarymanagementsystem/LibraryMenu.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/librarymanagementsystem/app/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/librarymanagementsystem/app/Main.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/example/librarymanagementsystem/service/SmtpEmailService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/example/librarymanagementsystem/service/SmtpEmailService.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -183,7 +185,7 @@
       <workItem from="1765462378986" duration="6422000" />
       <workItem from="1765470332781" duration="2973000" />
       <workItem from="1765473318200" duration="1686000" />
-      <workItem from="1765475429838" duration="1659000" />
+      <workItem from="1765475429838" duration="2819000" />
     </task>
     <task id="LOCAL-00001" summary="sprint4 donee!!!!!!!">
       <option name="closed" value="true" />
@@ -353,7 +355,15 @@
       <option name="project" value="LOCAL" />
       <updated>1765474443567</updated>
     </task>
-    <option name="localTasksCounter" value="22" />
+    <task id="LOCAL-00022" summary="inc cov jacc done  !!">
+      <option name="closed" value="true" />
+      <created>1765477162529</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1765477162529</updated>
+    </task>
+    <option name="localTasksCounter" value="23" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -378,7 +388,8 @@
     <MESSAGE value="und2  !!" />
     <MESSAGE value="und3  !!" />
     <MESSAGE value="jacc done  !!" />
-    <option name="LAST_COMMIT_MESSAGE" value="jacc done  !!" />
+    <MESSAGE value="inc cov jacc done  !!" />
+    <option name="LAST_COMMIT_MESSAGE" value="inc cov jacc done  !!" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/proj_soft$java_in_Library_Management_System.ic" NAME="java in Library-Management-System Coverage Results" MODIFIED="1765473496848" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="true" />
